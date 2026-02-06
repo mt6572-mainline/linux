@@ -97,6 +97,13 @@ config PINCTRL_MT2701
 	default MACH_MT2701
 	select PINCTRL_MTK
 
+config PINCTRL_MT6572
+	bool "MediaTek MT6572 pin control"
+	depends on MACH_MT6572
+	depends on OF
+	default MACH_MT6572
+	select PINCTRL_MTK_PARIS
+
 config PINCTRL_MT7623
 	tristate "MediaTek MT7623 pin control with generic binding"
 	depends on MACH_MT7623 || COMPILE_TEST

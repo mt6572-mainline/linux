@@ -34,4 +34,17 @@ config MTK_LVTS_THERMAL_DEBUGFS
        help
          Enable this option to debug the internals of the device driver.
 
+config MTK_PMIC_THERMAL
+	tristate "AUXADC temperature sensor driver for MediaTek PMICs"
+	depends on MFD_MT6397 || COMPILE_TEST
+	depends on NVMEM || !NVMEM
+	depends on IIO
+	select REGMAP
+	help
+	  Enable this option if you want to get PMIC temperature
+	  information for MediaTek platforms.
+
+	  This driver can also be built as a module. If so, the module will be
+	  called mtk_pmic_thermal.
+
 endif

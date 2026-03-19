@@ -133,6 +133,7 @@ static const struct mfd_cell mt6323_devs[] = {
 	MFD_CELL_OF("mt6323-keys", mt6323_keys_resources, NULL, 0, 0, "mediatek,mt6323-keys"),
 	MFD_CELL_OF("mt6323-pwrc", mt6323_pwrc_resources, NULL, 0, 0, "mediatek,mt6323-pwrc"),
 	MFD_CELL_OF("mt6323-sound", NULL, NULL, 0, 0, "mediatek,mt6323-sound"),
+	MFD_CELL_OF("mt6323-thermal", NULL, NULL, 0, 0, "mediatek,mt6323-thermal"),
 };
 
 static const struct mfd_cell mt6328_devs[] = {

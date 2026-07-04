@@ -220,6 +220,34 @@
 			status = "disabled";
 		};
 
+		i2c0: i2c@11009000 {
+			compatible = "mediatek,mt6572-i2c";
+			reg = <0x11009000 0x70>,
+			      <0x11000180 0x80>,
+			      <0x11000200 0x80>;
+			interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_LOW>;
+			clocks = <&topckgen CLK_TOP_I2C0>, <&topckgen CLK_TOP_APDMA>;
+			clock-names = "main", "dma";
+			clock-div = <12>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c1: i2c@1100a000 {
+			compatible = "mediatek,mt6572-i2c";
+			reg = <0x1100a000 0x70>,
+			      <0x11000280 0x80>,
+			      <0x11000300 0x80>;
+			interrupts = <GIC_SPI 29 IRQ_TYPE_LEVEL_LOW>;
+			clocks = <&topckgen CLK_TOP_I2C1>, <&topckgen CLK_TOP_APDMA>;
+			clock-names = "main", "dma";
+			clock-div = <12>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
 		mmc0: mmc@11120000 {
 			compatible = "mediatek,mt6572-mmc", "mediatek,mt8135-mmc";
 			reg = <0x11120000 0x1000>;

@@ -33,6 +33,9 @@ properties:
           - const: mediatek,mt7623-mmc
           - const: mediatek,mt2701-mmc
       - items:
+          - const: mediatek,mt6572-mmc
+          - const: mediatek,mt8135-mmc
+      - items:
           - enum:
               - mediatek,mt6893-mmc
               - mediatek,mt8186-mmc
@@ -185,6 +188,7 @@ allOf:
           enum:
             - airoha,an7581-mmc
             - mediatek,mt2701-mmc
+            - mediatek,mt6572-mmc
             - mediatek,mt6779-mmc
             - mediatek,mt6795-mmc
             - mediatek,mt7620-mmc

@@ -24,6 +24,7 @@ description: |
   - LED
   - Keys
   - Power controller
+  - Accessory detection
 
   It is interfaced to host controller using SPI interface by a proprietary hardware
   called PMIC wrapper or pwrap. MT6397/MT6323 PMIC is a child device of pwrap.
@@ -128,6 +129,36 @@ properties:
 
     required:
       - compatible
+
+  accdet:
+    type: object
+    description:
+      Accessory detection support with MT6323.
+    additionalProperties: false
+
+    properties:
+      compatible:
+        const: mediatek,mt6323-accdet
+
+      interrupts:
+        items:
+          - description: Interrupt from the GPIO to wake up accdet.
+          - description: PMIC interrupt for insertion, removal and keys events.
+
+      interrupt-names:
+        items:
+          - const: eint
+          - const: pmic
+
+      io-channels:
+        items:
+          - description: AUXADC channel that reads the inline key voltage.
+
+    required:
+      - compatible
+      - interrupts
+      - interrupt-names
+      - io-channels
 
   adc:
     type: object

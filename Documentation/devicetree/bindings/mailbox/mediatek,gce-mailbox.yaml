@@ -46,10 +46,12 @@ properties:
   clocks:
     items:
       - description: Global Command Engine clock
+      - description: Global Command Engine SMI communication clock
 
   clock-names:
     items:
       - const: gce
+      - const: smi
 
   iommus:
     maxItems: 1

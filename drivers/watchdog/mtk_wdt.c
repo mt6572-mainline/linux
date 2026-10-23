@@ -86,6 +86,7 @@ struct mtk_wdt_dev {
 	bool disable_wdt_extrst;
 	bool reset_by_toprgu;
 	bool has_swsysrst_en;
+	bool extrst_on_restart;
 	const u8 *toprgu_sw_rst_tb;
 	int toprgu_sw_rst_num;
 };
@@ -94,6 +95,7 @@ struct mtk_wdt_data {
 	const u8 *toprgu_sw_rst_tb;
 	const int toprgu_sw_rst_num;
 	const bool has_swsysrst_en;
+	const bool extrst_on_restart;
 };
 
 static const struct mtk_wdt_data mt2712_data = {
@@ -102,6 +104,7 @@ static const struct mtk_wdt_data mt2712_data = {
 
 static const struct mtk_wdt_data mt6572_data = {
 	.toprgu_sw_rst_num = MT6572_TOPRGU_SW_RST_NUM,
+	.extrst_on_restart = true,
 };
 
 static const struct mtk_wdt_data mt6589_data = {
@@ -320,6 +323,8 @@ static int mtk_wdt_restart(struct watchdog_device *wdt_dev,
 	/* Enable reset in order to issue a system reset instead of an IRQ */
 	reg = readl(wdt_base + WDT_MODE);
 	reg &= ~WDT_MODE_IRQ_EN;
+	if (mtk_wdt->extrst_on_restart && !mtk_wdt->disable_wdt_extrst)
+		reg |= WDT_MODE_EXRST_EN;
 	writel(reg | WDT_MODE_KEY, wdt_base + WDT_MODE);
 
 	while (1) {
@@ -586,6 +591,7 @@ static int mtk_wdt_probe(struct platform_device *pdev)
 		mtk_wdt->toprgu_sw_rst_num = wdt_data->toprgu_sw_rst_num;
 		mtk_wdt->toprgu_sw_rst_tb = wdt_data->toprgu_sw_rst_tb;
 		mtk_wdt->has_swsysrst_en = wdt_data->has_swsysrst_en;
+		mtk_wdt->extrst_on_restart = wdt_data->extrst_on_restart;
 
 		err = toprgu_register_reset_controller(pdev,
 						       wdt_data->toprgu_sw_rst_num);
